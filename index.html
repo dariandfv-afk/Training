@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calisthenics-Split</title>
+<meta name="claude:search" content="Trainings-App für einen 4-Tage-Split aus Calisthenics und Gym: Pull- und Push-Tage mit Skills wie Muscle-up, Front Lever und Planche, dazu Maschinenübungen, Griffkraft und Beine. Pro Satz trägt man Gewicht, Wiederholungen oder Sekunden ein, sieht die Werte vom letzten Mal und startet einen Pausentimer. Kräftiges Kobaltblau mit großen Tagesreitern, wie ein Workout-Logbuch oder Gym-Tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0b0d14);--card:light-dark(#fff,#151926);--ink:light-dark(#10131c,#eef0f6);--mut:light-dark(#596075,#9ca3b7);--line:light-dark(#dde1ea,#262c3d);--blue:light-dark(#1f3cff,#2a44ee);--pink:light-dark(#e0335f,#ff5c85);--in:light-dark(#f4f5f8,#0e1220);--on:light-dark(#eef1ff,#18204a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding-top:18px}
+#status{font-size:14px;opacity:.85}
+header h1{font-size:clamp(32px,8vw,48px);font-weight:800;margin:6px 0 4px}
+#sub{margin:0 0 16px;opacity:.92}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+nav button{border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.15);color:#fff;padding:10px 2px;min-height:64px}
+nav b{display:block;font:800 22px/1.1 Archivo,sans-serif}
+nav span{font-size:13px;opacity:.9}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav .next b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-left:4px;vertical-align:top}
+</style>
+<header><div class="wrap">
+<div id="status">Lädt …</div>
+<h1 id="title">Tag A – Pull</h1>
+<p id="sub">Kraft &amp; Skills</p>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+
+<style>
+main{padding-block:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--mut);font-size:15px}
+.warm,.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.warm label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.warm input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.ex h3{font-size:20px;font-weight:800}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.ex details{font-size:15px;margin-bottom:10px}
+.ex details p{margin:6px 0 0}
+.ss{font-size:13px;font-weight:600;color:var(--pink);margin-bottom:4px}
+.sets{display:grid;gap:6px}
+.set{display:grid;grid-template-columns:4.2em repeat(var(--n),minmax(0,1fr));gap:6px;align-items:center}
+.set>span{font-size:14px;color:var(--mut)}
+.set input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--in);padding:0 8px;font-size:16px;text-align:center}
+.set input:not(:placeholder-shown){border-color:var(--blue);background:var(--on)}
+.last{font-size:14px;color:var(--mut);margin-top:10px}
+.goal{color:var(--pink);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 18px;font-weight:600}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.big{font:800 clamp(44px,12vw,64px)/1 Archivo,sans-serif;color:var(--blue)}
+.wk{display:flex;gap:16px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.hrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;min-height:52px;align-items:center}
+.hrow span:last-child{color:var(--mut);font-size:14px}
+.empty{text-align:center;padding:40px 16px;color:var(--mut)}
+.empty h2{color:var(--ink);font-size:28px;margin-bottom:8px}
+</style>
+<main><div class="wrap" id="main"></div></main>
+
+<style>
+#timer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#timer.on{display:block}
+#timer.done{background:var(--pink);color:#fff}
+#timer .wrap{display:flex;align-items:center;gap:8px}
+#tl{font-size:14px;max-width:30%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tt{font:800 32px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+#timer button{min-height:44px;min-width:52px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:600;padding:0 10px}
+</style>
+<div id="timer" role="timer"><div class="wrap"><span id="tl">Pause</span><span id="tt">0:00</span><button id="tm" aria-label="15 Sekunden weniger">−15</button><button id="tp" aria-label="15 Sekunden mehr">+15</button><button id="tx">Stopp</button></div></div>
+
+<script>
+{
+const W=["Schultern mobilisieren (3 Min): Armkreisen, Dislocates mit Band, Katze-Kuh","Handgelenke (2 Min): kreisen, dehnen, Wippen im Liegestütz","Skapula-Klimmzüge 1 × 10 und Skapula-Liegestütze 1 × 10","Klimmzüge 2 × 8 (Pull-Tag) oder Dips 2 × 10 (Push-Tag), locker","1–2 leichte Probesätze der ersten Skill-Übung"];
+const K={kw:["kg","Wdh"],bw:["+kg","Wdh"],ks:["+kg","Sek."],s:["Sek."],w:["Wdh"]};
+const D={
+A:{n:"Pull",t:"Tag A – Pull",s:"Kraft & Skills",x:[
+["mu","Muscle-ups strikt",5,"3 Wdh",150,"bw","Ohne Kipp hochziehen, den Übergang über die Stange langsam machen. Baut Explosivkraft auf und macht die Muscle-ups sauberer. Sitzen 5 × 3 sauber, mit +5 kg weiter."],
+["fl","Tuck Front Lever",5,"8–10 s",120,"s","Arme gestreckt, Knie zur Brust, Schulterblätter nach unten ziehen, Rücken rund. Trainiert Latissimus und Körperspannung wie an Überhängen."],
+["fln","Front-Lever-Negativs",3,"3 Wdh",90,"w","Aus dem Kopfüber-Hang in 3–5 s langsam in den Tuck absenken."],
+["wpu","Gewichtete Klimmzüge",4,"4–6 Wdh",180,"bw","Mit Gürtel oder Weste, 1–2 Wiederholungen übrig lassen. Maximalkraft fürs Ziehen und Basis für den Einarm-Klimmzug."],
+["crow","Brustgestütztes Rudern (Maschine oder T-Bar)",3,"8–12 Wdh",120,"kw","Brust aufs Polster, Ellbogen nah am Körper nach hinten. Macht den Rücken dicker, ohne den unteren Rücken zu belasten."],
+["lat1","Latzug einarmig am Kabel",3,"10–12 je Seite",90,"kw","Oben den Arm ganz strecken lassen, dann den Ellbogen zur Hüfte ziehen. Latissimus in voller Dehnung, einseitig wie beim Klettern."],
+["pc","Preacher-Curl-Maschine",3,"8–12 Wdh",90,"kw","Unten fast ganz strecken, langsam ablassen. Bizeps in Dehnung, das Polster verhindert Schwung."],
+["h1","Einarmiges Hängen",3,"10–20 s je Arm",60,"s","Schulter aktiv halten, nicht passiv durchhängen. Reines Griffkrafttraining."]]},
+B:{n:"Push",t:"Tag B – Push",s:"Kraft & Skills",x:[
+["hs","Freier Handstand",3,"längster Halt",60,"s","5 Minuten locker üben, hier die besten Halte eintragen. Ziel: 60 s. Grundlage für alle Handstand-Skills."],
+["hspu","Handstand-Liegestütz an der Wand",4,"4–6 Wdh",150,"w","Bauch zur Wand, Kopf zwischen die Hände absenken. Schulterkraft über Kopf, der Weg zum freien Handstand-Liegestütz."],
+["pl","Frog Stand → Tuck Planche",5,"10–15 s",120,"s","Knie auf die Ellbogen, Arme möglichst gerade, Schultern vor die Hände. 15 s sicher, dann Tuck Planche."],
+["pll","Planche Leans",3,"15–20 s",60,"s","Aus dem Liegestütz weit nach vorn lehnen, Arme gestreckt. Gewöhnt Schultern und Sehnen an die Planche."],
+["bp","Bankdrücken",3,"5–6 Wdh",180,"kw","Start bei ca. 75 kg, Schulterblätter zusammen, kontrolliert zur Brust. Maximalkraft Brust."],
+["dip","Gewichtete Dips",3,"6–8 Wdh",150,"bw","Leicht nach vorn lehnen und tief gehen. Untere Brust und Trizeps, hilft auch beim Muscle-up."],
+["ibp","Schrägbank-Brustpresse (Maschine)",3,"8–12 Wdh",90,"kw","Bis 1 Wiederholung vor dem Versagen. An der Maschine sicher, für die obere Brust."],
+["lr","Seitheben an der Maschine",3,"12–15 Wdh",0,"kw","Langsam und ohne Schwung. Macht die Schultern breiter.","Supersatz mit Trizepsdrücken – direkt weiter"],
+["tri","Trizepsdrücken über Kopf (Kabel)",3,"10–15 Wdh",75,"kw","Arme über Kopf, unten tief dehnen. Trifft den langen Trizepskopf, den größten Teil des Trizeps."]]},
+C:{n:"Klettern",t:"Tag C – Pull",s:"Klettern, Griff & Rücken",x:[
+["hb","Hangboard Max Hangs, 20 mm",6,"10 s",150,"ks","Halbgeschlossener Griff, Schultern aktiv. Kommt zuerst, solange die Finger frisch sind. Zusatzgewicht erst, wenn 10 s leicht gehen. Nicht am Tag vor oder nach dem Klettern."],
+["oap","Einarm-Klimmzug unterstützt",4,"2–3 je Arm",150,"w","Die zweite Hand hält ein Handtuch oder Band und hilft nur so viel wie nötig. Baut einarmige Zugkraft auf."],
+["lo","Lock-offs 90° und 120°",3,"5–8 s je Arm",90,"s","Einarmig im Winkel blockieren. Genau die Position, aus der du beim Klettern nachgreifst."],
+["srow","Rudern sitzend an der Maschine, eng",3,"10–12 Wdh",90,"kw","Schulterblätter zusammenziehen und 1 s halten. Mittlerer Rücken."],
+["po","Pullover-Maschine",3,"12–15 Wdh",90,"kw","Arme fast gestreckt. Latissimus isoliert, ohne Bizeps und Griff."],
+["rb","Reverse Butterfly",3,"12–15 Wdh",60,"kw","Arme weit nach hinten öffnen. Hintere Schulter, gleicht das Drücken aus und hält die Schultern gesund."],
+["hc","Hammer-Curls am Kabel mit Seil",3,"10–12 Wdh",60,"kw","Daumen zeigen nach oben. Unterarm und Brachialis, die beim Klettern stark mitarbeiten."],
+["rwc","Reverse Wrist Curls",2,"15 Wdh",45,"kw","Handrücken nach oben, Handgelenk heben. Beugt dem Kletterellbogen vor."]]},
+D:{n:"Push+Beine",t:"Tag D – Push & Beine",s:"Kompression, Volumen & Beine",x:[
+["pr","Press zum Handstand, nur Ablassen",4,"3 Wdh",120,"w","Aus dem Handstand in 3–5 s langsam in Straddle-Stand oder L-Sit absenken. Kraft für den Press."],
+["vs","L-Sit → V-Sit",4,"10–15 s",90,"s","Beine jede Woche etwas höher. Bauch und Hüftbeuger, Basis für Press und Manna."],
+["sp","Schulterpresse (Maschine)",3,"8–12 Wdh",120,"kw","Kontrolliert bis kurz vors Versagen. Vordere Schulter, sicher mit hohem Gewicht."],
+["bf","Butterfly (Maschine)",3,"12–15 Wdh",60,"kw","Weit öffnen, in der Mitte zusammendrücken. Brust in Dehnung, isoliert."],
+["dm","Dip-Maschine",3,"10–12 Wdh",75,"kw","Zusätzliches Volumen für Trizeps und Brust, schont Handgelenke und Schultern."],
+["lr1","Seitheben einarmig am Kabel",3,"12–15 je Seite",60,"kw","Zweiter Reiz pro Woche für breitere Schultern."],
+["lc","Beinbeuger",3,"10–12 Wdh",0,"kw","Sitzend oder liegend. Schützt Knie und Oberschenkelrückseite beim Laufen.","Supersatz mit Wadenmaschine – direkt weiter"],
+["cr","Wadenmaschine",3,"12–15 Wdh",60,"kw","Volle Bewegung, oben kurz halten. Stabile Sprunggelenke fürs Laufen."],
+["lp","Beinpresse",3,"8–12 Wdh",120,"kw","Ganze Beinmuskulatur ohne Last auf dem Rücken."]]}};
+
+const $=i=>document.getElementById(i),M=$("main"),LS="cali-split-v1";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const td=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
+const dfmt=s=>pd(s).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"});
+const hm=()=>new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+const fmt=s=>Math.floor(s/60)+":"+pad(s%60);
+const num=v=>parseFloat(String(v??"").replace(",","."));
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
+const lsSet=o=>{try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
+const status=t=>$("status").textContent=t;
+
+let sessions=[],sess=null,day="A",view="day",dirty=false,picked=false,mode="wait",ready=false,db=null,P="",tmr=0;
+const newSess=(d,date)=>({id:date+"_"+d,day:d,date,warm:[],e:{},t:0});
+const filled=r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="");
+const sets=s=>Object.values(s.e||{}).reduce((a,r)=>a+(Array.isArray(r)?r.filter(filled).length:0),0);
+const byNew=(a,b)=>b.date.localeCompare(a.date)||(b.t||0)-(a.t||0);
+const getSess=(d,date)=>{const f=sessions.find(s=>s.id===date+"_"+d);return f?JSON.parse(JSON.stringify(f)):newSess(d,date)};
+const nextDay=()=>{const l=sessions.filter(s=>sets(s)>0).sort(byNew)[0];return l?"ABCD"[("ABCD".indexOf(l.day)+1)%4]:"A"};
+const upsert=d=>{const i=sessions.findIndex(s=>s.id===d.id);i<0?sessions.push(d):sessions[i]=d};
+
+function fmtSet(k,r){const[a,b]=r.map(v=>esc(v||"–"));
+ if(k==="kw")return a+" kg × "+b;
+ if(k==="bw")return(r[0]?"+"+a+" kg × ":"")+b;
+ if(k==="ks")return(r[0]?"+"+a+" kg · ":"")+b+" s";
+ if(k==="s")return a+" s";return a}
+function goal(x){const v=sess.e[x[0]],m=(x[3].match(/\d+/g)||[]).pop();if(!m||!v)return false;const q=K[x[5]].length-1;
+ for(let j=0;j<x[2];j++)if(!(num(v[j]?.[q])>=+m))return false;return true}
+function lastTxt(x){const id=x[0],g=goal(x)?'<span class="goal">Ziel erreicht – nächstes Mal steigern.</span> ':"";
+ const p=sessions.filter(s=>s.id!==sess.id&&s.date<=sess.date&&(s.e?.[id]||[]).some(filled)).sort(byNew)[0];
+ return g+(p?"Letztes Mal ("+esc(dfmt(p.date))+"): "+p.e[id].filter(filled).map(r=>fmtSet(x[5],r)).join(" · "):"Noch keine Werte vom letzten Mal.")}
+
+function card(x){const[id,n,s,tg,rest,k,how,ss]=x,f=K[k],v=sess.e[id]||[];
+ return`<section class="ex">${ss?`<div class="ss">${ss}</div>`:""}<h3>${n}</h3><div class="meta">${s} × ${tg}${rest?" · Pause "+fmt(rest):""}</div>
+<details><summary>Ausführung &amp; Zweck</summary><p>${how}</p></details>
+<div class="sets" style="--n:${f.length}">${Array.from({length:s},(_,j)=>`<div class="set"><span>Satz ${j+1}</span>${f.map((l,q)=>`<input id="${id}-${j}-${q}" type="text" inputmode="decimal" autocomplete="off" placeholder="${l}" aria-label="${esc(n)} Satz ${j+1} ${l}" value="${esc(v[j]?.[q])}">`).join("")}</div>`).join("")}</div>
+<div class="last" id="last-${id}">${lastTxt(x)}</div>${rest?`<div class="row"><button class="btn p" data-rest="${rest}" data-n="${esc(n)}">Pause ${fmt(rest)} starten</button></div>`:""}</section>`}
+
+function render(){
+ const nd=nextDay();
+ $("tabs").innerHTML=[..."ABCD"].map(k=>`<button role="tab" data-d="${k}" aria-selected="${view==="day"&&day===k}"${k===nd?' class="next"':""}><b>${k}</b><span>${D[k].n}</span></button>`).join("")+`<button role="tab" data-v="hist" aria-selected="${view==="hist"}"><b>Log</b><span>Verlauf</span></button>`;
+ if(view==="hist"){
+  $("title").textContent="Verlauf";$("sub").textContent="Alle Einheiten, neueste zuerst";
+  const l=sessions.filter(s=>sets(s)>0).sort(byNew),n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7));
+  const wk=l.filter(s=>pd(s.date)>=mo).length;
+  M.innerHTML=`<div class="wk"><span class="big">${wk}/4</span><span>Einheiten diese Woche<br><small class="meta">Nächste: Tag ${nd} – ${D[nd].n}</small></span></div>`+
+  (l.length?l.map(s=>`<button class="hrow" data-open="${esc(s.id)}"><b>Tag ${esc(s.day)}</b><span>${esc(dfmt(s.date))}</span><span>${sets(s)} Sätze</span></button>`).join("")
+  :`<div class="empty"><h2>Noch keine Einheit</h2><p>Sobald du den ersten Satz einträgst, erscheint die Einheit hier.</p></div>`);
+  return}
+ const d=D[day],w=sess.warm||[];
+ $("title").textContent=d.t;$("sub").textContent=d.s;
+ M.innerHTML=`<div class="bar"><span>${sess.date===td()?"Heute, ":"Einheit vom "}${esc(dfmt(sess.date))}</span>${sess.date===td()?"":'<button class="btn" id="today">Zu heute</button>'}</div>
+<details class="warm"><summary id="wsum">Aufwärmen · 10 Min (${w.filter(Boolean).length}/${W.length})</summary>${W.map((t,i)=>`<label><input type="checkbox" id="w${i}"${w[i]?" checked":""}>${t}</label>`).join("")}</details>`+d.x.map(card).join("")}
+
+const queue=()=>{dirty=true;clearTimeout(tmr);tmr=setTimeout(persist,600)};
+const out=new Map();let busy=false;
+function persist(){clearTimeout(tmr);tmr=0;if(!sess)return;const d=JSON.parse(JSON.stringify(sess));d.t=Date.now();upsert(d);out.set(d.id,d);pump()}
+async function pump(){if(busy||(mode==="db"&&!ready)||mode==="wait")return;busy=true;
+ while(out.size){const[id,d]=out.entries().next().value;out.delete(id);
+  try{if(mode==="db")await db.doc(P+id).set(d);else{const o=lsGet();o[id]=d;lsSet(o)}
+   status((mode==="db"?"Gespeichert ":"Auf diesem Gerät gespeichert ")+hm())}
+  catch(e){if(!out.has(id))out.set(id,d);status("Speichern fehlgeschlagen – neuer Versuch …");await new Promise(r=>setTimeout(r,4000))}}
+ busy=false}
+function merge(st){if(!st)return;for(const[id,r]of Object.entries(st.e||{})){const c=sess.e[id]=sess.e[id]||[];
+ r.forEach((row,j)=>{c[j]=c[j]||[];(row||[]).forEach((v,q)=>{if(!String(c[j][q]??"").trim())c[j][q]=v})})}
+ (st.warm||[]).forEach((v,i)=>{sess.warm[i]=sess.warm[i]||v})}
+function onData(){
+ if(!picked&&!dirty){const t=sessions.find(s=>s.date===td()&&sets(s)>0);day=t?t.day:nextDay();sess=getSess(day,td())}
+ else{const st=sessions.find(s=>s.id===sess.id);if(!dirty&&st)sess=JSON.parse(JSON.stringify(st));else if(dirty&&st)merge(st)}
+ const a=document.activeElement;if(!(a&&a.tagName==="INPUT"&&M.contains(a)))render();pump()}
+function useLocal(t){if(mode==="db")return;mode="local";ready=true;sessions=Object.values(lsGet());status(t);onData()}
+
+async function init(){
+ const to=setTimeout(()=>{if(!ready)useLocal("Speichert nur auf diesem Gerät")},10000);
+ try{const c=window.claude;if(!c?.use){clearTimeout(to);return useLocal("Speichert nur auf diesem Gerät")}
+  const[d,u]=await Promise.all([c.use("db"),c.use("user")]);
+  if(!d||!u){clearTimeout(to);return useLocal("Speichert nur auf diesem Gerät")}
+  const uid=await u.id();db=d;P="data/users/"+uid+"/";
+  db.collection("data/users/"+uid).onSnapshot(s=>{
+   if(s.metadata?.fromCache&&!s.docs.length)return;
+   clearTimeout(to);mode="db";ready=true;sessions=s.docs.map(x=>x.data());
+   if(!busy&&!out.size)status("Synchronisiert mit deinem Claude-Konto");onData()},
+   e=>{clearTimeout(to);useLocal("Konto nicht erreichbar – speichert auf diesem Gerät")})}
+ catch(e){clearTimeout(to);useLocal("Speichert nur auf diesem Gerät")}}
+
+M.addEventListener("input",e=>{const t=e.target;if(!sess)return;
+ if(t.type==="checkbox"&&/^w\d+$/.test(t.id)){sess.warm[+t.id.slice(1)]=t.checked;$("wsum").textContent=`Aufwärmen · 10 Min (${sess.warm.filter(Boolean).length}/${W.length})`;return queue()}
+ const m=t.id.match(/^([a-z0-9]+)-(\d+)-(\d+)$/);if(!m)return;
+ const r=sess.e[m[1]]=sess.e[m[1]]||[];r[+m[2]]=r[+m[2]]||[];r[+m[2]][+m[3]]=t.value.trim();
+ const x=D[day].x.find(x=>x[0]===m[1]);if(x)$("last-"+m[1]).innerHTML=lastTxt(x);queue()});
+
+function open(d,date){if(tmr)persist();day=d;view="day";picked=true;dirty=false;sess=getSess(d,date);render();scrollTo(0,0)}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.v){if(tmr)persist();view="hist";render();scrollTo(0,0)}else open(b.dataset.d,td())});
+M.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="today")return open(day,td());
+ if(b.dataset.open){const s=sessions.find(s=>s.id===b.dataset.open);if(s)open(s.day,s.date);return}
+ if(b.dataset.rest)startT(+b.dataset.rest,b.dataset.n)});
+
+const T=$("timer");let end=0,iv=0,ac=null,osc=null;
+function beep(sec){try{ac=ac||new AudioContext();ac.resume();if(osc)try{osc.stop()}catch(e){}
+ const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+sec;o.frequency.value=880;g.gain.setValueAtTime(0,ac.currentTime);
+ [0,.35,.7].forEach(s=>{g.gain.setValueAtTime(.25,t0+s);g.gain.setValueAtTime(0,t0+s+.2)});o.connect(g).connect(ac.destination);o.start();o.stop(t0+1);osc=o}catch(e){}}
+function tick(){const r=Math.max(0,Math.round((end-Date.now())/1000));$("tt").textContent=fmt(r);
+ if(r<=0){T.className="on done";$("tl").textContent="Nächster Satz";clearInterval(iv);try{navigator.vibrate?.([200,100,200])}catch(e){}}}
+function startT(sec,n){end=Date.now()+sec*1000;$("tl").textContent=n;T.className="on";clearInterval(iv);iv=setInterval(tick,250);tick();beep(sec)}
+function shift(d){if(!T.classList.contains("on"))return;const r=Math.max(0,(end-Date.now())/1000+d);end=Date.now()+r*1000;T.className="on";clearInterval(iv);iv=setInterval(tick,250);tick();beep(r)}
+$("tm").onclick=()=>shift(-15);$("tp").onclick=()=>shift(15);
+$("tx").onclick=()=>{clearInterval(iv);T.className="";try{osc?.stop()}catch(e){}};
+
+const hot=window.claude?.hot;
+function boot(h){if(h&&h.sess){sess=h.sess;day=h.day||sess.day;view=h.view||"day";dirty=true;picked=true}else sess=newSess(day,td());
+ render();init();hot?.snapshot?.(()=>({day,view,sess}))}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
